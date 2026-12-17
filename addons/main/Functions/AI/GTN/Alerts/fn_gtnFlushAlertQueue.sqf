@@ -5,7 +5,7 @@
  *   Flushes a short-lived per-side alert publish queue to targeted clients.
  *
  * Arguments:
- *   0: Side key <STRING>
+ *   0: Side key <STRING> ("EAST" or "WEST")
  *
  * Return Value:
  *   BOOL
@@ -13,8 +13,11 @@
 
 params [["_sideKey", "", [""]]];
 
+// Exit if not running on server or side key is empty
 if (!isServer || {_sideKey == ""}) exitWith { false };
+// Exit if pending alert publishes variable is undefined
 if (isNil "FLO_GTN_PendingAlertPublishes") exitWith { false };
+// Exit if alert batch scheduled variable is undefined
 if (isNil "FLO_GTN_AlertBatchScheduled") exitWith { false };
 
 private _queuedBySide = FLO_GTN_PendingAlertPublishes;
@@ -22,7 +25,7 @@ private _scheduledBySide = FLO_GTN_AlertBatchScheduled;
 
 if !(_sideKey in _queuedBySide) exitWith { false };
 
-private _records = +(_queuedBySide get _sideKey);
+private _records = _queuedBySide get _sideKey;
 _queuedBySide set [_sideKey, []];
 _scheduledBySide set [_sideKey, false];
 

@@ -9,7 +9,7 @@
  * Arguments:
  *   0: Target side <SIDE>
  *   1: Alert type <STRING>
- *   2: Position <ARRAY>
+ *   2: Position <ARRAY> - Position in format [x, y, z]
  *   3: Radius <NUMBER>
  *   4: Duration seconds <NUMBER>
  *   5: Notification text <STRING>
@@ -21,17 +21,20 @@
 
 params [
     ["_targetSide", sideUnknown],
-    ["_alertType", "", [""]],
+    ["_alertType", ""],
     ["_position", [0, 0, 0], [[]], [3]],
-    ["_radius", 0, [0]],
-    ["_duration", 60, [0]],
-    ["_message", "", [""]],
+    ["_radius", 0],
+    ["_duration", 60],
+    ["_message", ""],
     ["_payload", [], [[]]]
 ];
 
-if (!isServer) exitWith { createHashMap };
+if (!isServer) exitWith {
+    diag_log "[FLO_fnc_gtnPublishAlert] Warning: Function called on client, exiting.";
+    createHashMap
+};
 if !(_targetSide in [east, west]) exitWith { createHashMap };
-if ((count _position) < 2) exitWith { createHashMap };
+if ((count _position) < 3) exitWith { createHashMap };
 
 if (_duration < 10) then { _duration = 10; };
 if (_radius < 0) then { _radius = 0; };
@@ -41,7 +44,9 @@ if (isNil "FLO_GTN_AlertSequence") then {
 };
 FLO_GTN_AlertSequence = FLO_GTN_AlertSequence + 1;
 
-private _sideKey = ([_targetSide] call FLO_fnc_gtnSideContext) get "sideKey";
+private _sideContext = [_targetSide] call FLO_fnc_gtnSideContext;
+if (typeName _sideContext != "HASHMAP" || !(_sideContext isEqualType createHashMap) || !(_sideContext in [createHashMap]) && !(_sideContext getOrDefault ["sideKey", ""] != "")) exitWith { createHashMap };
+private _sideKey = _sideContext get "sideKey";
 private _alertId = format ["FLO_GTN_ALERT_%1_%2", _sideKey, FLO_GTN_AlertSequence];
 
 if (_message != "") then {
@@ -71,6 +76,9 @@ if (isNil "FLO_GTN_AlertBatchScheduled") then {
     _payload
 ];
 
+if (isNil {FLO_GTN_AlertBatchScheduled get _sideKey}) then {
+    FLO_GTN_AlertBatchScheduled set [_sideKey, false];
+};
 if !(FLO_GTN_AlertBatchScheduled get _sideKey) then {
     FLO_GTN_AlertBatchScheduled set [_sideKey, true];
     [{

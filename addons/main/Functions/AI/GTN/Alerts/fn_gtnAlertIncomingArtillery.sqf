@@ -27,6 +27,7 @@ params [
 
 if !(_targetSide in [east, west]) exitWith { createHashMap };
 
+// Calculate impact radius: ensure minimum accuracy of 100 meters, scale by 2.5 for dispersion, and cap at 700 meters maximum.
 private _impactRadius = ((_accuracy max 100) * 2.5) min 700;
 if (_rounds >= 8) then {
     _impactRadius = _impactRadius + 50;
@@ -38,7 +39,8 @@ if (_impactRadius < 250) then {
 if !([_targetPos, _impactRadius, _targetSide] call FLO_fnc_gtnCanSideObserveArea) exitWith {
     createHashMap
 };
-
+// Default alert duration in seconds
+private _duration = 90;
 private _duration = 90;
 private _etaText = "";
 if ((count _payload) >= 2) then {
@@ -59,7 +61,7 @@ if ((count _payload) >= 2) then {
     };
 };
 
-private _grid = mapGridPosition _targetPos;
 private _message = format ["ARTILLERY IMPACTS reported near grid %1%2", _grid, _etaText];
 
+return [_targetSide, "ARTILLERY_INCOMING", _targetPos, _impactRadius, _duration, _message, _payload] call FLO_fnc_gtnPublishAlert;
 [_targetSide, "ARTILLERY_INCOMING", _targetPos, _impactRadius, _duration, _message, _payload] call FLO_fnc_gtnPublishAlert

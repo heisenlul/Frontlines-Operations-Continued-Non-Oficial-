@@ -10,6 +10,14 @@
  *   1: Mission type <STRING>
  *   2: Target side <SIDE>
  *
+ *   Arguments passed to FLO_fnc_gtnPublishAlert:
+ *     0: Target side <SIDE>
+ *     1: Alert type <STRING> ("AIR_INCOMING")
+ *     2: Target position <ARRAY>
+ *     3: Alert radius <NUMBER>
+ *     4: Alert priority <NUMBER> (75)
+ *     5: Alert message <STRING>
+ *
  * Return Value:
  *   HASHMAP - Published alert data
  */
@@ -25,7 +33,11 @@ if !(_targetSide in [east, west]) exitWith { createHashMap };
 private _radius = switch (toUpper _missionType) do {
     case "CAP": { 1800 };
     case "RECON": { 1200 };
-    default { 1000 };
+    case "CAS": { 1000 };
+    default {
+        diag_log format ["[FLO][WARNING] Unknown mission type '%1' in FLO_fnc_gtnAlertIncomingAircraft. Using default radius 1000.", _missionType];
+        1000
+    };
 };
 
 private _grid = mapGridPosition _targetPos;

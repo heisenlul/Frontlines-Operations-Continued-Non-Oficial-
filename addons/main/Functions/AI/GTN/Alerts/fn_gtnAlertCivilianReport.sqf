@@ -15,12 +15,12 @@
  */
 
 params [
-    ["_source", [0, 0, 0], [objNull, [], createHashMap]],
+    ["_source", objNull, [objNull, [], createHashMap]],
     ["_reportingSide", sideUnknown],
     ["_radius", 600, [0]]
 ];
 
-if (!isServer) exitWith {
+if (!isServer && hasInterface) exitWith {
     [_source, _reportingSide, _radius] remoteExecCall ["FLO_fnc_gtnAlertCivilianReport", 2, false];
     createHashMap
 };
@@ -48,11 +48,11 @@ if (_source isEqualType createHashMap) exitWith {
 };
 
 if !(_reportingSide in [east, west]) exitWith { createHashMap };
-if (_source isEqualType objNull && {isNull _source}) exitWith { createHashMap };
+if ((_source isEqualType objNull && {isNull _source}) || {(_source isEqualType [] && {_source isEqualTo []})}) exitWith { createHashMap };
 
-private _sourcePos = if (_source isEqualType objNull) then { getPosATL _source } else { _source };
+private _sourcePos = if (_source isEqualType objNull && {!isNull _source}) then { getPosATL _source } else { _source };
 private _reportPos = _sourcePos getPos [80 + random 120, random 360];
 private _grid = mapGridPosition _reportPos;
 private _message = format ["Civilian report: suspicious activity near grid %1", _grid];
 
-[_reportingSide, "CIVILIAN_REPORT", _reportPos, _radius, 120, _message] call FLO_fnc_gtnPublishAlert
+[_reportingSide, "CIVILIAN_REPORT", _reportPos, _radius, 120, _message, []] call FLO_fnc_gtnPublishAlert
