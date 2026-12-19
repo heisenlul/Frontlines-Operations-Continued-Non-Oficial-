@@ -41,7 +41,6 @@ if !([_targetPos, _impactRadius, _targetSide] call FLO_fnc_gtnCanSideObserveArea
 };
 // Default alert duration in seconds
 private _duration = 90;
-private _duration = 90;
 private _etaText = "";
 if ((count _payload) >= 2) then {
     private _etaMin = _payload select 0;
@@ -61,7 +60,7 @@ if ((count _payload) >= 2) then {
     };
 };
 
+private _grid = mapGridPosition _targetPos;
 private _message = format ["ARTILLERY IMPACTS reported near grid %1%2", _grid, _etaText];
 
-return [_targetSide, "ARTILLERY_INCOMING", _targetPos, _impactRadius, _duration, _message, _payload] call FLO_fnc_gtnPublishAlert;
 [_targetSide, "ARTILLERY_INCOMING", _targetPos, _impactRadius, _duration, _message, _payload] call FLO_fnc_gtnPublishAlert

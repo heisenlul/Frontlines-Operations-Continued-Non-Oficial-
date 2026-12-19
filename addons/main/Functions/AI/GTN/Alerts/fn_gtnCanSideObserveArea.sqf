@@ -26,14 +26,13 @@ if !(_observingSide in [east, west]) exitWith { false };
 // Use a local variable for radius to avoid mutating the parameter
 private _searchRadius = _radius max 1;
 
-private _playersNear = {
 private _connectedPlayers = [] call FLO_fnc_getConnectedHumanPlayers;
-private _playersNear = {
+private _playersNear = _connectedPlayers findIf {
     alive _x &&
     {side group _x == _observingSide} &&
-    {(getPosATL _x) distance2D _position <= _radius}
-} count _connectedPlayers;
-if (_playersNear > 0) exitWith { true };
+    {(getPosATL _x) distance2D _position <= _searchRadius}
+} >= 0;
+if (_playersNear) exitWith { true };
 private _groups = call FLO_fnc_virtualizationGetGroupMap;
 private _nearGroupIds = ["queryRadius", [_position, _searchRadius, _observingSide, true]] call FLO_fnc_virtualizationSpatialIndex;
 // _groupData is expected to be a HashMap with at least the keys "isActive" (BOOL) and "side" (SIDE)

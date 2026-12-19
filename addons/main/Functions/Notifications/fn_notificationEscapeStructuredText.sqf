@@ -1,8 +1,8 @@
 params [["_text", "", [""]]];
 
-private _escaped = "";
+private _fragments = [];
 {
-    _escaped = _escaped + (switch _x do {
+    _fragments pushBack (switch _x do {
         case 10: { "<br/>" };
         case 13: { "" };
         case 38: { "&amp;" };
@@ -12,4 +12,4 @@ private _escaped = "";
     });
 } forEach toArray _text;
 
-_escaped
+_fragments joinString ""

@@ -45,8 +45,9 @@ if (isNil "FLO_GTN_AlertSequence") then {
 FLO_GTN_AlertSequence = FLO_GTN_AlertSequence + 1;
 
 private _sideContext = [_targetSide] call FLO_fnc_gtnSideContext;
-if (typeName _sideContext != "HASHMAP" || !(_sideContext isEqualType createHashMap) || !(_sideContext in [createHashMap]) && !(_sideContext getOrDefault ["sideKey", ""] != "")) exitWith { createHashMap };
-private _sideKey = _sideContext get "sideKey";
+if !(_sideContext isEqualType createHashMap) exitWith { createHashMap };
+private _sideKey = _sideContext getOrDefault ["sideKey", ""];
+if !(_sideKey isEqualType "" && {_sideKey != ""}) exitWith { createHashMap };
 private _alertId = format ["FLO_GTN_ALERT_%1_%2", _sideKey, FLO_GTN_AlertSequence];
 
 if (_message != "") then {

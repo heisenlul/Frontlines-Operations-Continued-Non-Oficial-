@@ -3,11 +3,13 @@ params [["_aircraft", objNull, [objNull]], ["_targetPos", [0, 0, 0], [[0,0,0]], 
 if (isNull _aircraft || {!alive _aircraft} || {!(_detectingSide in [east, west])}) exitWith { false };
 private _groupMap = call FLO_fnc_virtualizationGetGroupMap;
 private _detected = _groupMap findIf {
+    private _leader = leader (_x get "realGroup");
     (_x get "side") == _detectingSide &&
     (_x get "isActive") &&
-    (private _leader = leader (_x get "realGroup"); !isNull _leader && {alive _leader} && {_leader knowsAbout _aircraft > 0})
+    {!isNull _leader} &&
+    {alive _leader} &&
+    {_leader knowsAbout _aircraft > 0}
 } >= 0;
-if (_detected) exitWith {true};
 if (_detected) exitWith {true};
 
 // Named function for clarity

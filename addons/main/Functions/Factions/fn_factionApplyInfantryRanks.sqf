@@ -12,7 +12,7 @@ private _members = if (_template isEqualType configNull && {isClass _template}) 
     private _unit = _x;
     private _class = typeOf _unit;
     private _rank = if (_class in (_roles get "officer")) then {"LIEUTENANT"} else {
-        if (_class in (_roles get "leader")) then {"SERGEANT"} else {"PRIVATE"}
+        ["PRIVATE", "SERGEANT"] select (_class in (_roles get "leader"))
     };
     if (_forEachIndex < count _members) then {
         private _member = _members select _forEachIndex;
