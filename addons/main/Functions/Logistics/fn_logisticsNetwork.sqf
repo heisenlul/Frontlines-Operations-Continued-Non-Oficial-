@@ -32,10 +32,10 @@ private _groupThroughputCosts = createHashMapFromArray [
 ];
 
 private _nodeTypeConfig = createHashMapFromArray [
-    ["HQ", [10000, 2500, true, ["gear", "recruits", "cars", "armor", "helis", "planes", "naval", "static", "logistics"]]],
+    ["HQ", [700000, 2500, true, ["gear", "recruits", "cars", "armor", "helis", "planes", "naval", "static", "logistics"]]],
     ["DEPOT", [6000, 800, true, ["gear", "recruits", "cars", "armor", "helis", "planes", "naval", "static", "logistics"]]],
-    ["FOB", [4000, 400, true, ["gear", "recruits", "cars", "armor", "helis", "static", "logistics"]]],
-    ["COP", [800, 100, false, ["gear", "recruits", "cars"]]]
+    ["FOB", [350000, 400, true, ["gear", "recruits", "cars", "armor", "helis", "static", "logistics"]]],
+    ["COP", [1200, 100, false, ["gear", "recruits", "cars"]]]
 ];
 
 private _logisticsClass = [
@@ -77,7 +77,7 @@ private _logisticsClass = [
     ["SUPPLY_CHAIN_SOFT_REFRESH_INTERVAL", 60],
     ["NODE_OBJECTIVE_LINK_RADIUS", 3000],
     ["NODE_DELIVERY_RADIUS", 20],
-    ["NODE_REFILL_INTERVAL", 60],
+    ["NODE_REFILL_INTERVAL", 240],
     ["SHIPMENT_THROUGHPUT", 1500],
     ["DEPOT_COST", 500],
     ["DEPOT_MIN_SOURCE_HOPS", 1],

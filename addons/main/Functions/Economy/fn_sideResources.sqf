@@ -23,7 +23,7 @@ private _commanderSpendingPolicy = createHashMapFromArray [
     ]]
 ];
 
-private _incomeInterval = 30;
+private _incomeInterval = 1560;
 private _resourceValues = createHashMapFromArray [
     ["capital", 45],
     ["city", 27],
